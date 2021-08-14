@@ -1,11 +1,11 @@
 # Wake Word Project
 
 
-The wake word project is split into 3 categories.
+The wake word project is split into 3 categories:
 
 - [Data collection](https://github.com/AmateurAcademic/wakeword-recorder-py)
 - [Model optimization and data generation](https://github.com/AmateurAcademic/wakeword-data-prep)
-- Engine improvement
+- Engine improvement.
 
 ## Wake Word Project Contents
 - [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki#workflow)
