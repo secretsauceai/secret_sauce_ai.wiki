@@ -15,6 +15,7 @@ The wake word project is split into 3 categories.
 - [Engine improvements](https://github.com/secretsauceai/secret_sauce_ai/wiki#engine-improvements)
 - [How to: Train a Model With Precise Manually](https://github.com/secretsauceai/secret_sauce_ai/wiki#how-to-train-a-model-with-precise-manually)
 - [How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)](https://github.com/secretsauceai/secret_sauce_ai/wiki#how-to-install-tensorflow-231-on-a-raspberry-pi-4-with-aarch64-arm64)
+- [How to: Quick and Dirty Tensorflow Lite Precise Model Deployed in Mycroft](https://github.com/secretsauceai/secret_sauce_ai/wiki#how-to-quick-and-dirty-tensorflow-lite-precise-model-deployed-in-mycroft)
 
 
 ## Workflow
