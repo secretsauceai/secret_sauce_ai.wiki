@@ -13,7 +13,8 @@ The wake word project is split into 3 categories.
 - [Data collection tool](https://github.com/secretsauceai/secret_sauce_ai/wiki#data-collection-tool)
 - [Model optimization and data generation tool](https://github.com/secretsauceai/secret_sauce_ai/wiki#model-optimization-and-data-generation-tool)
 - [Engine improvements](https://github.com/secretsauceai/secret_sauce_ai/wiki#engine-improvements)
-- [How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)](https://github.com/secretsauceai/secret_sauce_ai/wiki#wake-word-theory)
+- [How to: Train a Model With Precise Manually](https://github.com/secretsauceai/secret_sauce_ai/wiki#how-to-train-a-model-with-precise-manually)
+- [How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)](https://github.com/secretsauceai/secret_sauce_ai/wiki#how-to-install-tensorflow-231-on-a-raspberry-pi-4-with-aarch64-arm64)
 
 
 ## Workflow
