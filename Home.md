@@ -7,6 +7,15 @@ The wake word project is split into 3 categories.
 - [Model optimization and data generation](https://github.com/AmateurAcademic/wakeword-data-prep)
 - Engine improvement
 
+## Wake Word Project Contents
+- [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki#workflow)
+- [Wake word theory (in progress)](https://github.com/secretsauceai/secret_sauce_ai/wiki#wake-word-theory)
+- [Data collection tool](https://github.com/secretsauceai/secret_sauce_ai/wiki#data-collection-tool)
+- [Model optimization and data generation tool](https://github.com/secretsauceai/secret_sauce_ai/wiki#model-optimization-and-data-generation-tool)
+- [Engine improvements](https://github.com/secretsauceai/secret_sauce_ai/wiki#engine-improvements)
+- [How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)](https://github.com/secretsauceai/secret_sauce_ai/wiki#wake-word-theory)
+
+
 ## Workflow
 
 The typical workflow to produce a production level wake word model is:
@@ -29,6 +38,7 @@ The typical workflow to produce a production level wake word model is:
         2. background noise mixed in (each file has 5 new random background sound files generated, besides the gaussian generated files) 
 
 ## Wake word theory
+(rough outline)
 
 Typically, a wake word model is a binary acoustic model. Precise uses a GRU-RNN. This is a good choice for this type of data. The data is a time series, and RNNs are very good at that kind of data. An LSTM is much more computationally expensive to run than a GRU, and many studies have shown ([1](https://ieeexplore.ieee.org/document/9221727), [2](https://hal.archives-ouvertes.fr/hal-01633254/document)) the GRU can perform on par with the LSTM but is computationally less expensive. 
 
