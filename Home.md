@@ -1,13 +1,13 @@
 # Secret Sauce AI Program Overview (under heavy construction!)
-- [Introduction](https://github.com/secretsauceai/secret_sauce_ai#introduction)
-    - [Focus](https://github.com/secretsauceai/secret_sauce_ai#focus)
-    - [Philosophy](https://github.com/secretsauceai/secret_sauce_ai#philosophy)
-    - [Method](https://github.com/secretsauceai/secret_sauce_ai#method)
-    - [Key vocabulary](https://github.com/secretsauceai/secret_sauce_ai#key-vocabulary)
-- [Wake Word Problem Statements](https://github.com/secretsauceai/secret_sauce_ai#wake-word-problem-statements)
-    - [Proposed solutions](https://github.com/secretsauceai/secret_sauce_ai#proposed-solutions)
-- [NLU-NLG Problem Statements](https://github.com/secretsauceai/secret_sauce_ai#nlu-nlg-problem-statements)
-    - [Proposed solutions](https://github.com/secretsauceai/secret_sauce_ai#proposed-solutions-1)
+- [Introduction](https://github.com/secretsauceai/secret_sauce_ai/wiki#introduction)
+    - [Focus](https://github.com/secretsauceai/secret_sauce_ai/wiki##focus)
+    - [Philosophy](https://github.com/secretsauceai/secret_sauce_ai/wiki#philosophy)
+    - [Method](https://github.com/secretsauceai/secret_sauce_ai/wiki#method)
+    - [Key vocabulary](https://github.com/secretsauceai/secret_sauce_ai/wiki#key-vocabulary)
+- [Wake Word Problem Statements](https://github.com/secretsauceai/secret_sauce_ai/wiki#wake-word-problem-statements)
+    - [Proposed solutions](https://github.com/secretsauceai/secret_sauce_ai/wiki#proposed-solutions)
+- [NLU-NLG Problem Statements](https://github.com/secretsauceai/secret_sauce_ai/wiki#nlu-nlg-problem-statements)
+    - [Proposed solutions](https://github.com/secretsauceai/secret_sauce_ai/wiki#proposed-solutions-1)
 # Introduction
 
 Secret Sauce AI is an open source program (program in the sense of management, not software) for projects to identify blockers and improve the basic open source tools and pipeline components in the AI (voice) assistant pipeline (wakeword, ASR, NLU, NLG, TTS) mostly geared for deployment on edge devices and self hosted solutions. This is not a voice assistant project in and of itself, rather Secret Sauce AI helps AI (voice) assistant projects come together as individuals and solve basic problems faced by the entire community. 
