@@ -200,6 +200,7 @@ Note on Precise TF1 and TF2: Interestingly, the model can be trained using the T
 - If model fails: back to the steps all over again!
 
 # How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)
+I got this from [here](https://qengineering.eu/install-tensorflow-2.3.1-on-raspberry-64-os.html).
 
 To run the whole precise repo, you have to install 
 tensorflow 2.3.1. For most platforms, this is easy. But there are 
