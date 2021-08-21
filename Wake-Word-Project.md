@@ -8,7 +8,7 @@ The wake word project is split into 3 categories:
 - Engine improvement.
 
 ## Wake Word Project Contents
-- [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki#workflow)
+- [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#workflow)
 - [Wake word theory (in progress)](
 https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#wake-word-theory)
 - [Data collection tool](
