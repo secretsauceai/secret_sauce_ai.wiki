@@ -63,11 +63,17 @@ Test it on thousands of other people and see if it works for everyone, repeat al
 <br/>
 <br/>
 <br/>
-The wakeword project is split into 3 categories:
 
-- Data collection: [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector)
-- Automated data generation and model optimization: [Precise Wakeword Model Maker](https://github.com/secretsauceai/precise-wakeword-model-maker)
-- Engine improvement: [SpeechPy MFCC in Rust](https://github.com/secretsauceai/mfcc-rust) and [Precise Engine in Rust](https://github.com/sheosi/precise-rs)
+## Project solution
+Users can create a production* quality wakeword model using FOSS tools with their own sparse* data and use the model in real* time to spot wakewords.
+
+The wakeword project is split into 3 categories split into two project phases:
+* Phase 1
+    * Data collection prototype: [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector)
+    * Automated data generation and model optimization prototype: [Precise Wakeword Model Maker](https://github.com/secretsauceai/precise-wakeword-model-maker)
+* Phase 2
+    * Compression of models: TensorFlow lite model converter and [TensorFlow Lite Python engine](https://github.com/OpenVoiceOS/precise_lite_runner)
+    * Engine improvement: [SpeechPy MFCC in Rust](https://github.com/secretsauceai/mfcc-rust) and [Precise Engine in Rust](https://github.com/sheosi/precise-rs) for TensorFlow and TensorFlow lite
 
 ## Wake Word Project Contents
 - [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#workflow)
