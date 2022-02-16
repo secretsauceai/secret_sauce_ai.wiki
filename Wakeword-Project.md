@@ -66,6 +66,7 @@ Test it on thousands of other people and see if it works for everyone, repeat al
 <br/>
 <br/>
 <br/>
+<br/>
 
 ## Project solution
 Users can create a production* quality wakeword model using FOSS tools with their own sparse* data and use the model in real* time to spot wakewords.
