@@ -17,7 +17,7 @@ Production quality of a wakeword is defined as follows:
 
 Currently, these user stories are out of reach for the FOSS community. Let's look into how wakewords are currently produced:
 
-<img align="left" height=35% width=35% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
+<img align="left" height=35% width=35% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer [Dan](https://github.com/polygoat/) wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
 
 What steps does he need to take to make this wish a reality?
 <br/>
