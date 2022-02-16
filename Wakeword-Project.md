@@ -12,7 +12,17 @@ Creating a production quality wakeword using FOSS solutions is much harder and r
 
 Currently, these user stories are out of reach for the FOSS community. Let's look into how wakewords are currently produced:
 
-<img align="left" height=45% width=45% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. What steps does he need to take to make this wish a reality?
+<img align="left" height=40% width=40% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
+
+What steps does he need to take to make this wish a reality?
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 
 <img height=40% width=40% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
 1. Collect data from thousands of people saying the wakeword and 'not-wakeword'.
