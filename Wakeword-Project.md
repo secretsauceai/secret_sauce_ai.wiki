@@ -4,7 +4,7 @@
 Wakewords are an often overlooked part of the voice assistant pipeline. However, without a wakeword the voice assistant would always have to transcribe (ASR) everything the microphone hears and hope for the best. This is exactly why every voice assistant has a wakeword to trigger ASR transcription. 
 
 ## Problem statement
-Creating a wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has.
+Creating a production quality wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has.
 
 ### User stories
 * As a developer/user I want to create my own production quality wakeword, so that I can run it with a wakeword engine to detect my custom wakeword.
@@ -12,7 +12,12 @@ Creating a wakeword using FOSS solutions is much harder and requires more resour
 
 Currently, these user stories are out of reach for the FOSS community. Let's look into how wakewords are currently produced:
 
-<img align="left" height=45% width=45% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
+<img align="left" height=45% width=45% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. What steps does he need to take to make this wish a reality?
+
+<img height=40% width=40% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
+1. Collect data from thousands of people saying the wakeword and 'not-wakeword'.
+
+To ensure that the wakeword works for as many people as possible, it is important to collect as much data as possible. Unfortunately, such massive data collection strategies are difficult to implement when a project doesn't have the resources for such a commitment. 
 
 
 
