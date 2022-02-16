@@ -11,7 +11,8 @@ Creating a wakeword using FOSS solutions is much harder and requires more resour
 * As a developer/user I want to run my custom wakeword on a phone so that I can use my phone for waking up a voice assistant.
 
 Currently, these user stories are out of reach for the FOSS community. Let's look into how wakewords are currently produced:
-<img align="left" height=50% width=50% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
+
+<img align="left" height=45% width=45% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
 
 
 
