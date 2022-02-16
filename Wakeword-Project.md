@@ -41,6 +41,7 @@ Unfortunately, such massive data collection strategies are difficult to implemen
 
 <img align="left" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_03.jpg" />
 2. Train a model
+Training a wakeword model, you would think you could just throw in your data, run the training script and out comes your production quality wakeword model. It's a bit more complicated than that. Actually producing a model that doesn't lock onto specific features (ie will trigger every time someone says "hey"), wakes up every time for anyone and doesn't falsely wake up to production quality is actually pretty difficult and time consuming.
 
 The wakeword project is split into 3 categories:
 
