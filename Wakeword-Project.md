@@ -1,9 +1,17 @@
 ![Secret Sauce AI](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_logo_2.3_compressed_cropped.png?raw=true)
 # Wakeword Project
 ![Wake word](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_wakeword_scene_compressed.png?raw=true)
+Wakewords are an often overlooked part of the voice assistant pipeline. However, without a wakeword the voice assistant would always have to transcribe (ASR) everything the microphone hears and hope for the best. This is exactly why every voice assistant has a wakeword to trigger ASR transcription. 
+
 ## Problem statement
-Creating a wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has. 
-There is no easy way for a developer or user to create a wakeword using FOSS solutions. 
+Creating a wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has.
+
+### User stories
+* As a developer/user I want to create my own production quality wakeword, so that I can run it with a wakeword engine to detect my custom wakeword.
+* As a developer/user I want to run my custom wakeword on a phone so that I can use my phone for waking up a voice assistant.
+
+Currently, these user stories are out of reach for the FOSS community. Let's look into how wakewords are currently produced:
+<img align="left" height=50% width=50% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_01.png" /> Our FOSS developer Dan wants to to make a wakeword where a user can say "Hey Lama" to trigger the wakeword. 
 
 
 
