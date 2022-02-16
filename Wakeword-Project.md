@@ -23,6 +23,14 @@ What steps does he need to take to make this wish a reality?
 <br/>
 <br/>
 <br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 
 <img height=40% width=40% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
 1. Collect data from thousands of people saying the wakeword and 'not-wakeword'.
