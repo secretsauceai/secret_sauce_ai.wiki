@@ -83,6 +83,9 @@ The wakeword project is split into three project phases:
     * Finalized Precise Wakeword Model Maker
     * Finalized engines
 
+## Product status
+TODO: include current status and list of deliverables
+
 ## Wake Word Project Contents
 - [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#workflow)
 - [Wake word theory (in progress)](
