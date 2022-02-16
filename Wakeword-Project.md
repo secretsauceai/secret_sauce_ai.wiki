@@ -27,12 +27,8 @@ What steps does he need to take to make this wish a reality?
 <br/>
 <br/>
 <br/>
-<br/>
-<br/>
-<br/>
-<br/>
 
-<img height=40% width=40% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
+<img align="center" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
 1. Collect data from thousands of people saying the wakeword and 'not-wakeword'.
 
 To ensure that the wakeword works for as many people as possible, it is important to collect as much data as possible. Unfortunately, such massive data collection strategies are difficult to implement when a project doesn't have the resources for such a commitment. 
