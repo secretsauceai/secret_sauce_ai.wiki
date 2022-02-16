@@ -83,7 +83,7 @@ The wakeword project is split into three project phases:
     * Finalized Precise Wakeword Model Maker
     * Finalized engines
 
-## Product status
+## Project status
 TODO: include current status and list of deliverables
 
 ## Wake Word Project Contents
