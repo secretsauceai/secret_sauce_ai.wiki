@@ -32,7 +32,9 @@ What steps does he need to take to make this wish a reality?
 <br/>
 
 <img align="right" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_02.jpg" />
-1. Collect data from thousands of people saying the wakeword and 'not-wakeword'.
+### 1. Collect data
+
+Collect data from thousands of people saying the wakeword and 'not-wakeword'.
 
 
 To ensure that the wakeword works for as many people as possible, it is important to collect as much data as possible. 
@@ -45,10 +47,16 @@ Unfortunately, such massive data collection strategies are difficult to implemen
 <br/>
 
 <img align="left" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_03.jpg" />
-2. Train a model
+### 2. Train a model
 
 Training a wakeword model, you would think you could just throw in your data, run the training script and out comes your production quality wakeword model. It's a bit more complicated than that. Actually producing a model that doesn't lock onto specific features (ie will trigger every time someone says "hey"), wakes up every time for anyone and doesn't falsely wake up to production quality is actually pretty difficult and time consuming.
 
+<br/>
+<br/>
+<br/>
+<img align="right" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_04.jpg" />
+### 3. Testing
+Test it on thousands of other people and see if it works for everyone, repeat all of the steps until you have reached production quality. 
 <br/>
 <br/>
 <br/>
