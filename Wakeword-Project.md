@@ -55,6 +55,7 @@ Training a wakeword model, you would think you could just throw in your data, ru
 <br/>
 <br/>
 <img align="right" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_04.jpg" />
+
 ### 3. Testing
 Test it on thousands of other people and see if it works for everyone, repeat all of the steps until you have reached production quality. 
 <br/>
