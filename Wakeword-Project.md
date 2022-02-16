@@ -34,6 +34,8 @@ To ensure that the wakeword works for as many people as possible, it is importan
 
 Unfortunately, such massive data collection strategies are difficult to implement when a project doesn't have the resources for such a commitment. 
 
+<br/>
+
 <img align="left" height=60% width=60% src="https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_dev_03.jpg" />
 2. Train a model
 
