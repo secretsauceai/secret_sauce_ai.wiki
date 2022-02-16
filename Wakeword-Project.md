@@ -1,4 +1,10 @@
+![Secret Sauce AI](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_logo_2.3_compressed_cropped.png?raw=true)
 # Wakeword Project
+![Wake word](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_wakeword_scene_compressed.png?raw=true)
+## Problem statement
+Creating a wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has. 
+There is no easy way for a developer or user to create a wakeword using FOSS solutions. 
+
 
 
 The wakeword project is split into 3 categories:
