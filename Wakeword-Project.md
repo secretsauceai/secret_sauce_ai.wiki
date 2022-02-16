@@ -1,11 +1,11 @@
-# Wake Word Project
+# Wakeword Project
 
 
-The wake word project is split into 3 categories:
+The wakeword project is split into 3 categories:
 
-- [Data collection](https://github.com/AmateurAcademic/wakeword-recorder-py)
-- [Model optimization and data generation](https://github.com/AmateurAcademic/wakeword-data-prep)
-- Engine improvement.
+- Data collection: [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector)
+- Automated data generation and model optimization: [Precise Wakeword Model Maker](https://github.com/secretsauceai/precise-wakeword-model-maker)
+- Engine improvement: [SpeechPy MFCC in Rust](https://github.com/secretsauceai/mfcc-rust) and [Precise Engine in Rust](https://github.com/sheosi/precise-rs)
 
 ## Wake Word Project Contents
 - [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#workflow)
