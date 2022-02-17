@@ -79,6 +79,7 @@ Users can create their own production* quality wakeword model using FOSS tools w
 
 By focusing on a TinyML approach where wakeword models are made that work for the specific user in their environment over creating a general wakeword model for all, the resources required to create a workword are greatly reduced. In addition, if more advanced data collection, data generation, and machine learning techniques can be used, this can further reduce the data requirements to produce a production quality wakeword for individual users. 
 
+
 The wakeword project is split into three project phases:
 * Phase 1
     * Data collection prototype: [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector)
