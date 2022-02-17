@@ -7,9 +7,15 @@ Wakewords are an often overlooked part of the voice assistant pipeline. However,
 Creating a production quality wakeword using FOSS solutions is much harder and requires more resources than the average FOSS developer/user has.
 
 ### Quality requirements
+
+#### FIXED requirements
 Production quality of a wakeword is defined as follows:
 * A user can say the wakeword 5 times consecutively and each time results in a wake up trigger.
 * A user encounters maximum 5 false wake ups per week of continuous usage.
+
+#### FLEXED requirements
+* The amount of data needed to create a wake word
+* Which devices can run the engine in real time
 
 ### User stories
 * As a developer/user I want to create my own production quality wakeword, so that I can run it with a wakeword engine to detect my custom wakeword.
