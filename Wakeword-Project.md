@@ -149,6 +149,7 @@ See [Precise Wakeword Model Maker](https://github.com/secretsauceai/precise-wake
 - mics
     - the collections were performed in the production environment with a PlayStation eye microphone
     - further testing was performed on a Blue Snowball which was not used for any collection (ensuring a more general model independent of the mic used for collection)
+- The wakeword was tested for true-positive five times in a row, as well as for a week in the production environment  
 - false wake ups: the model was run for a week constantly in a very busy room. The goal was to reduce the false wake ups to under 5 a week.
 - production environment: living room with very high ceilings, tests were conducted as far as 12 meters away from the microphone. 
 
