@@ -203,16 +203,16 @@ Currently the only open source wakeword system that uses anything close to moder
 ### TF Lite
 To improve the current state. The TF 2.3.1 branch was [forked](https://github.com/bkhti4/mycroft-precise), some minor bug fixes were implemented and it has been run and tested. The goals:
 
-- ~~implement a Tensorflow lite model, which is lighter than the current models (26kb) to speed up the model and reduce the resources required to run the model~~ (done)
+- implement a Tensorflow lite model, which is lighter than the current models (26kb) to speed up the model and reduce the resources required to run the model (done)
     - the model currently exported to tflite is 21kb (without optimization methods)
 - implement TFLite [post training quantization](https://www.tensorflow.org/lite/performance/post_training_quantization) to further compress the model
 - test uncompressed vs various compressed models to determine speed vs accuracy optimization
-- ~~deploy forked repo using TF 2.3.1 on raspi4 aarch64 (ARM64)~~ (done)
-    - ~~deploy on Mycroft~~ (done)
-- ~~create lighter TFLite runner (binary?) for raspi4 aarch64 (arm64)~~
-- ~~deploy TFLite runner on Mycroft~~
-- ~~benchmark CPU usage of TFLite runner vs whole deployed repo (TF 2.3.1) vs original precise (~25-30% base CPU usage) (TF2 uncompressed easy deployment: ~13-20% CPU)~~
-- document the deployment and usage of each component and improve existing documentation
+- deploy forked repo using TF 2.3.1 on raspi4 aarch64 (ARM64) (done)
+    - deploy on Mycroft (done)
+- create lighter TFLite runner (binary?) for raspi4 aarch64 (arm64) (done)
+- deploy TFLite runner on Mycroft (done)
+- benchmark CPU usage of TFLite runner vs whole deployed repo (TF 2.3.1) vs original precise (~25-30% base CPU usage) (TF2 uncompressed easy deployment: ~13-20% CPU) (done)
+- document the deployment and usage of each component and improve existing documentation (done)
 
 Note on Precise TF1 and TF2: Interestingly, the model can be trained using the TF1 version then still be converted into TF2. Why would you want to do this? Although it has been reported that the latest version of TF has no performance issues anymore in training, training with TF2 is still much slower than TF1. Therefore, it is recommended to train the model in TF1 and export it to TF2 (or TFLite). 
 
