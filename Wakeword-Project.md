@@ -77,8 +77,7 @@ Test it on thousands of other people and see if it works for everyone, repeat al
 ## Project solution
 Users can create their own production* quality wakeword model using FOSS tools with their own sparse* data and use the model in real* time to spot wakewords.
 
-By focusing on a TinyML approach where wakeword models are made that work for the specific user in their environment over creating a general wakeword model for all, the resources required to create a workword are greatly reduced. In addition, if more advanced data collection, data generation, and machine learning techniques can be used, this can further reduce the data requirements to produce a production quality wakeword for individual users. 
-
+By focusing on a TinyML+ approach where wakeword models are made that work for the specific user in their environment over creating a general wakeword model for all, the resources required to create a workword are greatly reduced. In addition, if more advanced data collection, data generation, and machine learning techniques can be used, this can further reduce the data requirements to produce a production quality wakeword for individual users. 
 
 The wakeword project is split into three project phases:
 * Phase 1
@@ -92,50 +91,35 @@ The wakeword project is split into three project phases:
     * Finalized Precise Wakeword Model Maker
     * Finalized engines
 
-## Project status
-TODO: include current status and list of deliverables
+### A user follows a data collection recipe
+![data collection recipe](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_recipe_01.png)
+It all starts with a user data collection for the wakeword and not-wakeword categories.
+A user can use the [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector).
 
-## Wake Word Project Contents
-- [Workflow](https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#workflow)
-- [Wake word theory (in progress)](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#wake-word-theory)
-- [Data collection tool](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#data-collection-tool)
-- [Model optimization and data generation tool](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#model-optimization-and-data-generation-tool)
-- [Engine improvements](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#engine-improvements)
-- [How to: Train a Model With Precise Manually](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#how-to-train-a-model-with-precise-manually)
-- [How to: Install Tensorflow 2.3.1 on a Raspberry Pi 4 with aarch64 (arm64)](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#how-to-install-tensorflow-231-on-a-raspberry-pi-4-with-aarch64-arm64)
-- [How to: Quick and Dirty Tensorflow Lite Precise Model Deployed in Mycroft](
-https://github.com/secretsauceai/secret_sauce_ai/wiki/Wake-Word-Project#how-to-quick-and-dirty-tensorflow-lite-precise-model-deployed-in-mycroft)
+### TTS voice data generation
+![TTS voices recipe](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_recipe_02.png)
+When you don't have enough data to train a model, generate it. TTS engines are scraped similar to the data collection recipe using TTS plugins from [OpenVoiceOS](https://openvoiceos.com/). The more the better!
+
+### Best model selection
+![best model selection recipe](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_recipe_03.jpg)
+How do you know if your test-training distibution yields the best model? When it comes to big data sets, randomly splitting it once (ie 80/20%) is usually good enough. However, when dealing with sparse data sets the initial test-training split becomes more important. By splitting the data set many times and training experimental models, the best initial data distribution can be found. This step can boost the model by as much as ~10% performance on the training set. 
+
+### Incremental and curriculum learning
+![learning recipe](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_recipe_04.jpg)
+Only add false positives(*) to the training/test set. Why add a bunch of files that the model can classify correctly, when you can give the model lessons where it needs to improve.
+
+Speaking of lessons, you don't learn by reading pages of a text book in a totally random order, do you? Why should a machine learning model be subjected to this added difficulty in learning? Let the machine learn with an ordered curriculum of data. This usually boosts the model's performance over the shotgun approach by 5%-10%. Not bad!
+
+(*)NOTE: This actually worsens the raw score of model, because it only trains and tests on hard to learn examples, instead of giving the model an easy A. But honestly, if you are getting 98% on your test and/or training set and it doesn't actually work correctly in the real world, you really need to reconsider your machine learning strategy. ;) 
+
+### Noise generation recipes
+![noise generation recipe](https://github.com/secretsauceai/secret_sauce_ai/blob/main/SSAI_ww_recipe_05.png)
+Gaussian noise (static) is mixed into the pre-existing audio recordings, this helps make the model more robust and helps with generalization of the model.
+
+A user can use other noisy data sets (ie [pdsounds](http://pdsounds.tuxfamily.org/)) to generate background noise into existing audio files, further ensuring a robust model that can wake up even in noisy environments.
 
 
-## Workflow
-
-The typical workflow to produce a production level wake word model is:
-
-1. Use the [data collection tool](https://github.com/AmateurAcademic/wakeword-recorder-py)
-    1. wake word
-        1. (wake word) variations
-    2. not wake word
-        1. background noise
-        2. paragraph of text
-        3. syllables (individual syllables of the wake word)
-        4. random recordings (TV and conversation)
-2. Then use [wakeword-data-prep](https://github.com/AmateurAcademic/wakeword-data-prep)
-    1. test-training split finds the optimal split of the data, the script automatically: 
-        1. random 5 shuffles of test-training split (80/20 for less sparse data, 50/50 for sparse sub-categories)
-        2. trains models
-        3. selects best model
-    2. The script continues with the best selected model and automatically generates sub-directories populated with sound files for every category with:
-        1. gaussian noise mixed in (2 levels of gaussian noise means 2 new files for every file)
-        2. background noise mixed in (each file has 5 new random background sound files generated, besides the gaussian generated files) 
-
-## Wake word theory
-(rough outline)
+## Wakeword theory
 
 Typically, a wake word model is a binary acoustic model. Precise uses a GRU-RNN. This is a good choice for this type of data. The data is a time series, and RNNs are very good at that kind of data. An LSTM is much more computationally expensive to run than a GRU, and many studies have shown ([1](https://ieeexplore.ieee.org/document/9221727), [2](https://hal.archives-ouvertes.fr/hal-01633254/document)) the GRU can perform on par with the LSTM but is computationally less expensive. 
 
@@ -145,32 +129,34 @@ due to the constraints of sparsity and computation, a single layered GRU is the 
 
 ### Collection method
 
-- discuss partial wake word collection
+- See [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector) and [TTS wakeword data generation](https://github.com/secretsauceai/precise-wakeword-model-maker#1-generate-tts-wakeword-data)
 
 ### Generation of data
 
-Because the data is so sparse, more data is required to keep a balanced data set, in addition creating noisy background data is required for the wake word to perform in noisy environments. Experimentally it was found that there was NO flexibility of the model for any background noise to perform successful wake ups without the generated data. Although some (uncited, cause I don't want be a jerk) have claimed that introducing random gaussian noise into samples will create totally new data, this hasn't been true from observation. If a clean file fails in testing, its gaussian counterpart will also always fail. This is because no matter the noise, it is still using the same feature set to classify both samples. Therefore, it cannot learn new features from generated data. 
+Because the data is so sparse, more data is required to keep a balanced data set, in addition creating noisy background data is required for the wakeword to perform in noisy environments. Experimentally it was found that there was NO flexibility of the model for any background noise to perform successful wake ups without the generated data. Although some have claimed that introducing random Gaussian noise into samples will create totally new data, this hasn't been true from observation. If a clean file fails in testing, its Gaussian counterpart will also always fail. This is because no matter the noise, it is still using the same feature set to classify both samples. Therefore, it cannot learn new features from generated data. 
 
-Experimentally, the amount of noise was selected for two levels. It was found that if the noise levels were too high, the model would always learn to identify the noise, even though examples of this noise were present with the same balance in the not-wake background noise data for both training and testing. 
+Experimentally, the amount of noise was selected for four levels. It was found that if the noise levels were too high, the model would always learn to identify the noise, even though examples of this noise were present with the same balance in the not-wake background noise data for both training and testing. 
 
-For the production model that included a full data collection for 2 individuals (male and female), 22 TTS samples were also used. These were added directly into the training set, with no test set. For such a small number of samples with individual voices, it isn't really possible to satisfy a test-train split. It is important to filter out any TTS samples that sound too robotic or mispronounce the wake word. The current hypothesis on recommended minimum TTS requirements (in addition to at least one complete data collection on an individual) is 32 samples. 
+For the production model that included a full data collection for 2 individuals (male and female), 28 TTS samples were also used. It is important to filter out any TTS samples that sound too robotic or mispronounce the wakeword. The current hypothesis on recommended TTS requirements (in addition to at least one complete data collection on an individual) is 28 samples, however the more the better the model will generally perform. Future experiments will try to reach 40-50 TTS voices.  
 
 ### Modeling method
-
+See [Precise Wakeword Model Maker](https://github.com/secretsauceai/precise-wakeword-model-maker)
 - initial training and model selection
 - incremental training
 
 ### Testing method
 
 - mics
-- false wake ups
-- production environment
+    - the collections were performed in the production environment with a PlayStation eye microphone
+    - further testing was performed on a Blue Snowball which was not used for any collection (ensuring a more general model independent of the mic used for collection)
+- false wake ups: the model was run for a week constantly in a very busy room. The goal was to reduce the false wake ups to under 5 a week.
+- production environment: living room with very high ceilings, tests were conducted as far as 12 meters away from the microphone. 
 
 ### Results
 
-Interestingly, the room acoustics and microphone properties played much less of a role on these models than hypothesized. Only when the models have been trained incrementally on a high number of samples (~25k or more), will the microphone properties start playing a role. 
+Interestingly, the room acoustics and microphone properties played much less of a role on these models than hypothesized. Only when the models have been trained incrementally on ~25k or more will the microphone properties start playing a role. This is counteracted by the TTS collection and the noise generation. 
 
-Before optimizing the data (data-prep), the model was often unbalanced due to the incremental training. However, in experiments where the data optimization method was used, it reached the limits of the data set (more data from common voice is required to continue to find the upper limits of balancing the data). 
+Before optimizing the data, the model was often unbalanced due to the incremental training. However, in experiments where the data optimization method was used, it reached the limits of the data set and resulted in a balanced data set. 
 
 ### Recommended reading
 
@@ -178,9 +164,9 @@ Before optimizing the data (data-prep), the model was often unbalanced due to th
 
 [Wake Word Detection Using Recurrent Neural Networks](https://ntnuopen.ntnu.no/ntnu-xmlui/bitstream/handle/11250/2564171/19711_FULLTEXT.pdf?sequence=1&isAllowed=y)
 
-## Data collection tool
+## Wakeword Data Collector
 
-The [data collection tool](https://github.com/AmateurAcademic/wakeword-recorder-py) is currently in a complete functional prototype phase. It solves the tricky data collection problem of wakewords. 
+The [Wakeword Data Collector](https://github.com/secretsauceai/wakeword-data-collector) is currently in a complete functional prototype phase. It solves the tricky data collection problem of wakewords. 
 
 Simply put, there are very specific minimum data requirements of the two data classes to classify wake words (wake-word and not-wake-word). These requirements are not generally known and best practices aren't usually followed. 
 
@@ -192,40 +178,29 @@ The purpose of the prototype is to experimentally determine the following parame
 - Number of variants (deeper or higher pitched voice, faster, further away from mic, closer, etc.)
 - Number of background ambient noise recordings
 - Number/Length of speaking or conversational not-wake recordings (when the user is talking and the model is trained to their voice, the likelihood of wake up is high, therefore users need to record themselves talking in general)
-- Recordings of individual syllables of the wake word (the classifier can get stuck on identifying one sound in the whole wake word, ie for 'hey jarvis' it could faslely trigger for 'hey', 'jar' or 'vis')
+- Recordings of individual syllables of the wakeword (the classifier can get stuck on identifying one sound in the whole wake word, ie for 'hey jarvis' it could falsely trigger for 'hey', 'jar', 'vis', 'hey jar' or 'jarvis')
 
 The next phase of the wakeword data collection tool is to create actual software that could be run via website or as a skill for a user to easily collect wakeword data.
 
 [This](https://github.com/el-tocino/localcroft) is a good reference for wake word training.
 
-## Model optimization and data generation tool
+## Wakeword Model Maker
 
-[wakeword-data-prep](https://github.com/AmateurAcademic/wakeword-data-prep) automatically splits the training and test set, including sub-classes. It finds the optimal split by training several models and selecting the best model. Then it generates both Gaussian and background noise files.  
+The [Wakeword Model Maker](https://github.com/secretsauceai/precise-wakeword-model-maker) generates TTS voices for wakeword data. It automatically splits the training and test set, including sub-classes. It finds the optimal split by training several models and selecting the best model. Then it generates both Gaussian and background noise files.  Finally it trains on several other data sets incrementally, looking for false positives which are added to the data set. 
 
-It is still a work in progress. Currently to run it, it should be placed in the same directory as Precise (and you should activate your venv before running it). Although it uses Precise to test the distribution of the data (train/testing), you could still use the output with another wakeword system (an optimal distribution is an optimal distribution for any wakeword system).
+It should be considered a functional prototype. 
 
-How does it work? 
-
-- randomly splits basic audio files into training and test sets
-    - 'wake-word' (80/20)
-    - (wake-word) 'variations' (50/50)
-    - (not-wake-word) 'background' (80/20)
-    - (not-wake-word) 'paragraph' (50/50)
-    - (not-wake-word) 'syllables' (50/50)
-- trains 5 'base' models using random shuffles of above splits (uses 450 epochs, the epochs run really fast!)
-- selects 'best' model from the 5
-    - removes the model with the greatest difference between accuracy and validation accuracy (sometimes a random shuffle can lead to weird unbalanced data splits, this is characterized by either the accuracy or the validation accuracy being much higher/lower scored than the other. A quick fix is simply to always remove the model with the great difference between the sets.
-    - Selects the model with the highest accuracy
-    - deletes the unused data split directories for the models
-- Adds 2 levels of Gaussian noise to all categories and adds those audio files to their own 'gauss' sub directory for each category... This is important for two reasons:
-    1. Allows the model to have basic functionality in noisy environments
-    2.  Generates more data to keep the classes more balanced
-- Adds pre-recorded background sounds (from [open source noise data sets]()) to all categories (except of the gaussed ones, of course!) and adds those files to sub directories, for the same reasons as Gauss.
-- This directory and base model can be now used for deeper training (ie. ``precise-train-incremental``) to make the optimal model. Perhaps this step will be included in a future version, so it does everything for you. We will see. But until then, check out the [how to on training a model]() from the incremental part to continue making your bullet proof wake word model.
 
 ## Engine Improvements
 
-Currently the only open source wakeword system is [Mycroft's Precise](https://github.com/MycroftAI/mycroft-precise). It uses Tensorflow 1.13 with Keras to generate a GRU-RNN based on the data collected. It has a lot of undocumented features such as [introducing background noises into wake and non-wake audio files](https://github.com/MycroftAI/mycroft-precise/issues/53#issuecomment-450578791), and even has an unofficial branch for Tensorflow 2.3.1. To improve the current state. The TF 2.3.1 branch was [forked](https://github.com/bkhti4/mycroft-precise), some minor bug fixes were implemented and it has been run and tested. The goals:
+- [Precise TensorFlow lite runner](https://github.com/OpenVoiceOS/precise-lite)
+- [SpeechPy MFCC in Rust](https://github.com/secretsauceai/mfcc-rust)
+- [Precise in Rust](https://github.com/sheosi/precise-rs)
+
+Currently the only open source wakeword system that uses anything close to modern (I am looking at you Sphinx!) is [Mycroft's Precise](https://github.com/MycroftAI/mycroft-precise). It uses Tensorflow 1.13 with Keras to generate a GRU-RNN based on the data collected. It has a lot of undocumented features such as [introducing background noises into wake and non-wake audio files](https://github.com/MycroftAI/mycroft-precise/issues/53#issuecomment-450578791), and even has an unofficial branch for Tensorflow 2.3.1. 
+
+### TF Lite
+To improve the current state. The TF 2.3.1 branch was [forked](https://github.com/bkhti4/mycroft-precise), some minor bug fixes were implemented and it has been run and tested. The goals:
 
 - ~~implement a Tensorflow lite model, which is lighter than the current models (26kb) to speed up the model and reduce the resources required to run the model~~ (done)
     - the model currently exported to tflite is 21kb (without optimization methods)
@@ -233,12 +208,18 @@ Currently the only open source wakeword system is [Mycroft's Precise](https://gi
 - test uncompressed vs various compressed models to determine speed vs accuracy optimization
 - ~~deploy forked repo using TF 2.3.1 on raspi4 aarch64 (ARM64)~~ (done)
     - ~~deploy on Mycroft~~ (done)
-- create lighter TFLite runner (binary?) for raspi4 aarch64 (arm64)
-- deploy TFLite runner on Mycroft (done, it is tested and works, but not with a binary nor is it slimmed down)
-- benchmark CPU usage of TFLite runner vs whole deployed repo (TF 2.3.1) vs original precise (~25-30% base CPU usage) (TF2 uncompressed easy deployment: ~13-20% CPU)
+- ~~create lighter TFLite runner (binary?) for raspi4 aarch64 (arm64)~~
+- ~~deploy TFLite runner on Mycroft~~
+- ~~benchmark CPU usage of TFLite runner vs whole deployed repo (TF 2.3.1) vs original precise (~25-30% base CPU usage) (TF2 uncompressed easy deployment: ~13-20% CPU)~~
 - document the deployment and usage of each component and improve existing documentation
 
 Note on Precise TF1 and TF2: Interestingly, the model can be trained using the TF1 version then still be converted into TF2. Why would you want to do this? Although it has been reported that the latest version of TF has no performance issues anymore in training, training with TF2 is still much slower than TF1. Therefore, it is recommended to train the model in TF1 and export it to TF2 (or TFLite). 
+
+### Precise in Rust
+Why? Well, Rust people will say it's faster, but the real reason is to have a nice binary that can run on any device, like phones. 
+
+The Precise runner was [ported to Rust](https://github.com/sheosi/precise-rs) and used the [Rust MFCC crate](https://docs.rs/mfcc/latest/mfcc/). From the tests performed, the results showed a performance ~10 times worse than the Python version of Rust. The problem seemed to be in the Rust MFCC crate's performance. Therefore, the [SpeechPy library is being ported to Rust](https://github.com/secretsauceai/mfcc-rust) to have a quicker implementation. This implementation will be benchmarked against the Python version. 
+
 
 # How to: Train a Model With Precise Manually
 
